@@ -3,14 +3,15 @@ import streamlit as st
 
 
 def render_welcome():
-    st.title("Moje granice odpowiedzialności")
-    st.caption("aplikacja edukacyjno-refleksyjna")
+    st.title("Etyka — nadzieja bankowości")
+    st.markdown("## Sowa u Temidy: gdy legalność nie kończy rozmowy")
+    st.caption("Jubileuszowy poradnik dla dociekliwych i etycznie odważnych.")
     st.markdown('<div class="welcome-accent-line"></div>', unsafe_allow_html=True)
 
     st.markdown(
         """
         <div class="welcome-intro">
-            W świecie, który przyspiesza, człowiek coraz częściej działa odruchowo — pod wpływem presji, emocji, zmęczenia albo lęku.
+            <strong>Gdy przepis pozwala, ale odpowiedzialność jeszcze pyta.</strong>
         </div>
         """,
         unsafe_allow_html=True
@@ -18,16 +19,40 @@ def render_welcome():
 
     st.markdown(
         """
+        Ta aplikacja nie jest testem.  
+        Nie sprawdza, czy umiesz wskazać jedną poprawną odpowiedź.
+
+        Nie jest też zarzutem, że w trudnej sytuacji nie potrafisz od razu znaleźć dobrego rozwiązania.
+
+        To ćwiczenie uważności w świecie, w którym prawo się zmienia, procedury nie nadążają za życiem, a twarde zasady bywają poddawane ogromnej presji: czasu, wyniku, oczekiwań klienta, interesu instytucji i późniejszych ocen.
+
+        Będziesz spotykać sytuacje, w których decyzja może być legalna, zgodna z procedurą i nadal nie dawać spokoju.
+        """
+    )
+
+    st.markdown(
+        """
         <div class="welcome-motto">
-            Ta aplikacja powstała po to, by odzyskać choćby chwilę namysłu między bodźcem a reakcją.<br>
-            Nie po to, by oceniać. Po to, by nie być obojętnym.
+            <strong>Nie po to, żeby kogoś osądzać.</strong><br>
+            <strong>Po to, żeby zobaczyć więcej, zanim znowu coś się zmieni.</strong>
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    return st.button("Rozpocznij")
+    st.markdown(
+        """
+        To jest też ćwiczenie na przyszłość — dla ludzi, którzy jutro również będą musieli podejmować decyzje pod presją.  
+        Nie wiemy, jakie sprawy przyniesie życie. Wiemy tylko, że przyjdą chwile, w których sama procedura nie wystarczy.  
+        Wtedy potrzebne będą: uważność, odwaga i wewnętrzna zgoda na to, by zadać niewygodne pytanie.
 
+        Sowa zapyta o namysł.  
+        Temida przypomni o prawie.  
+        Życie dopowie resztę.
+        """
+    )
+
+    return st.button("Rozpocznij")
 
 def render_manifest(manifesto):
     st.title(manifesto["title"])
@@ -40,26 +65,29 @@ def render_manifest(manifesto):
 
 
 def render_set_selector(set_files):
-    st.title("Która z tych sytuacji jest Ci dziś najbliższa?")
+    st.title("Który obszar chcesz dziś przeanalizować?")
 
     set_map = {
         "podstawowe.yaml": "Codzienne granice odpowiedzialności",
         "slad.yaml": "Silny stres, milczenie i odpowiedź",
         "szkola.yaml": "Hejt w szkole",
+        "bankowosc_frankowa.yaml": "Wielki spór o kredyty frankowe",
+        "bankowosc.yaml": "Etyka bankowa",
     }
+
     options = [set_map.get(name, name) for name in set_files]
     reverse_map = {set_map.get(name, name): name for name in set_files}
 
     selected_label = st.radio(
-        "Wybierz obszar, który najmocniej dotyka dziś Twojej uwagi:",
+        "Wybierz obszar, który chcesz dziś spokojnie obejrzeć:",
         options=options,
         index=0
     )
 
     st.markdown(
         """
-        Każdy obszar dotyka innego rodzaju napięcia.  
-        Wybierz ten, który jest Ci dziś najbliższy.
+        Każdy obszar pokazuje inne napięcie między prawem, odpowiedzialnością, interesem instytucji i skutkami decyzji dla człowieka.  
+        Wybierz ten, od którego chcesz zacząć.
         """
     )
 
@@ -93,9 +121,9 @@ def render_dilemma(dilemma):
 
     st.markdown(
         """
-        Przed Tobą jeden z sześciu dylematów.  
+        Przed Tobą dylemat.  
         Zaznacz, gdzie jest Ci dziś bliżej.  
-        Skala nie ocenia. Pomaga tylko zobaczyć kierunek.
+        Skala nie ocenia. Pomaga tylko zobaczyć kierunek myślenia.
         """
     )
 
@@ -186,7 +214,8 @@ def render_silence():
         """
         Zostaw to ze sobą.
 
-        Nie wszystko domaga się natychmiastowej odpowiedzi.
+        Nie każda odpowiedź musi przyjść natychmiast.  
+        Czasem pierwszy krok to zauważyć, że sprawa jest trudniejsza, niż wyglądała na początku.
         """
     )
 

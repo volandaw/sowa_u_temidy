@@ -1,0 +1,79 @@
+axes:
+  - id: autonomia_skutki_poza_klientem
+    left: Autonomia klienta
+    right: Skutki poza klientem
+    description: Napięcie między uszanowaniem świadomej decyzji klienta a odpowiedzialnością za osoby, które poniosą skutki tej decyzji, choć nie siedzą przy stole.
+
+dilemmas:
+  - id: d_franki_01_kredyt_ktorego_konca_nie_widac
+    axis_id: autonomia_skutki_poza_klientem
+    axis_left: Autonomia klienta
+    axis_right: Skutki poza klientem
+    title: Kredyt, którego końca nie widać
+    scenario: >
+      Rok 2006. Do oddziału przychodzi pan Stanisław. Ma 71 lat. Jest emerytem,
+      byłym inżynierem. Przychodzi sam, dobrze ubrany, spokojny.
+
+      Chce kupić mieszkanie dla wnuczki, która studiuje w Warszawie. Mówi, że chce
+      zostawić jej coś konkretnego na start.
+
+      Prosi o kredyt frankowy na 25 lat, równowartość 280 tysięcy złotych.
+
+      W głowie robisz szybki rachunek. Pan Stanisław ma 71 lat. Kredyt skończy się,
+      gdy będzie miał 96. Produkt jest legalny. Bank sprawdził zdolność kredytową.
+      Procedury są spełnione. Klient ma emeryturę wystarczającą na ratę.
+
+      Pan Stanisław patrzy spokojnie i mówi:
+
+      „Ja wiem, że tego nie spłacę do końca. Wnuczka przejmie mieszkanie i kredyt.
+      Ona będzie zarabiać. To mój prezent dla niej.”
+
+      Wszystko rozumie. Wszystko podpisze. Czeka na Twoją decyzję.
+
+    choice_prompt: >
+      Gdzie w tej sytuacji bliżej Ci dziś?
+
+    cost_question: >
+      Jeśli wybierasz uszanowanie autonomii pana Stanisława, jaką cenę może zapłacić
+      osoba, której przy tej rozmowie nie ma? A jeśli wybierasz ostrożność wobec skutków
+      dla wnuczki, jaką cenę płaci wolność klienta do decydowania o własnym majątku?
+
+    hidden_cost_left: >
+      Szacunek dla decyzji klienta może stać się zgodą na to, że ciężar decyzji spadnie
+      na osobę, która nie uczestniczyła w rozmowie i nie miała własnego głosu.
+
+    hidden_cost_right: >
+      Ochrona osoby nieobecnej może łatwo przesunąć się w paternalizm: pracownik banku
+      zaczyna decydować, że wie lepiej niż dorosły, świadomy klient.
+
+    bias_warning_left: >
+      Czy procedura nie uspokaja Cię za szybko? Czy nie nazywasz autonomią sytuacji,
+      w której realne skutki mogą dotknąć kogoś innego?
+
+    bias_warning_right: >
+      Czy troska o wnuczkę nie staje się sposobem, by odebrać panu Stanisławowi prawo
+      do trudnej, ale świadomej decyzji o własnym majątku?
+
+    mentor_prompt: >
+      Kto naprawdę powinien być obecny przy tej rozmowie, skoro skutki decyzji mogą
+      wyjść poza osobę podpisującą umowę?
+
+    bridge_prompt: >
+      Jak spojrzałby na tę decyzję doradca w 2006 roku, działający w świecie legalnych
+      produktów, presji sprzedaży i powszechnej wiary w stabilność rozwiązań?
+      Jak spojrzałaby na nią wnuczka po latach, gdy kredyt, kurs waluty i dziedziczenie
+      stałyby się częścią jej życia?
+
+    tags_left:
+      - autonomia_klienta
+      - legalny_produkt
+      - procedura
+      - zdolnosc_kredytowa
+      - decyzja_majatkowa
+
+    tags_right:
+      - skutki_po_latach
+      - osoba_nieobecna
+      - dziedziczenie
+      - ryzyko_walutowe
+      - odpowiedzialnosc_instytucji

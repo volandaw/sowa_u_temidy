@@ -24,10 +24,11 @@ from ui.screens import (
 )
 
 st.set_page_config(
-    page_title="Moje granice odpowiedzialności",
+    page_title="Sowa u Temidy",
     page_icon="🦉",
     layout="centered",
 )
+
 st.image("assets/realistic_barred_owl_on_branch.png", width=180)
 
 st.markdown(
